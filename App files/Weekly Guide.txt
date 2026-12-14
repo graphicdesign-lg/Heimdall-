@@ -1,0 +1,44 @@
+HEIMDALL | WEEKLY STOCK ROUTINE
+
+Choose the Consumables or Stationery tracker and verify the active workbook
+path. Use one shared workbook per tracker. If Excel has the file open
+read-only, check that it is closed elsewhere before trying to save.
+
+1. Count what is on the shelf
+   Open Stocktake or use Count stock in Overview. Use the item's stock unit.
+   Enter zero for an empty shelf. Leave unchecked rows blank. Preview the
+   differences, set the date and reason, then save. The Stocktake Log keeps
+   the recorded count and the adjustment.
+
+2. Review and place the order
+   Set Reorder at, Order up to and the supplier in Reorder settings. Enter a
+   minimum order only when the supplier requires one. Open Order actions on
+   the dashboard to copy, export or print the list. Mark the copied items
+   Ordered after placing the order.
+
+3. Receive the delivery
+   Select Receive stock or Receive multiple items. Use stock units, or enter
+   the number of packs and the units per pack. Preview the rand total. Saving
+   records the receipt and clears Ordered for those items. For a partial
+   delivery, mark the item Ordered again if the balance is still due.
+
+Naming and repairs
+   Use one distinct name per item. Avoid trailing spaces and include a size
+   when it distinguishes products. Give staff permission to log and count
+   stock. Have the person responsible for inventory review and perform
+   renames using Rename item, so linked logs move together.
+
+   Use Health check to review unmatched names. Match the actual SKU and
+   unit before repairing a row. Do not combine similar coffees or convert
+   pack sizes based on the name alone. Use Recent activity for corrections
+   and voids. Settings lets you restore a backup as a separate workbook.
+
+Rollout check
+   On copies of both workbooks, log usage, receive stock, count one item,
+   void a test entry, preview a name repair, and copy an order list. Compare
+   the stock balances and audit notes with Excel. Record issues during the
+   first two weeks before adding more features.
+
+Deployment
+  Desktop Excel is the current single-writer store. For simultaneous team
+  entry, plan a shared intake queue before changing this workflow.

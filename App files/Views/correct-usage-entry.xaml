@@ -1,0 +1,29 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Correct usage entry" Width="490" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="14" Background="#F2F5F3" Foreground="#203831">
+  <StackPanel Margin="22">
+    <TextBlock x:Name="Source" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    <Label Target="{Binding ElementName=Date}" Content="_Date taken" Padding="0,12,0,4"/>
+    <DatePicker x:Name="Date" HorizontalAlignment="Left" Width="155"/>
+    <Label Target="{Binding ElementName=Person}" Content="Taken _by" Padding="0,12,0,4"/>
+    <TextBox x:Name="Person" Padding="7"/>
+    <Label Target="{Binding ElementName=Item}" Content="_Item" Padding="0,12,0,4"/>
+    <ComboBox x:Name="Item" DisplayMemberPath="Item" IsTextSearchEnabled="True" Padding="6"/>
+    <Label Target="{Binding ElementName=Quantity}" Content="_Quantity" Padding="0,12,0,4"/>
+    <TextBox x:Name="Quantity" Padding="7" HorizontalAlignment="Left" Width="155"/>
+    <Label Content="Where used" Padding="0,9,0,3"/>
+    <TextBox x:Name="Location" Padding="6"/>
+    <Label Content="Reason or void reason" Padding="0,9,0,3"/>
+    <TextBox x:Name="Reason" Padding="6"/>
+    <TextBlock Text="Corrections and voids keep the previous entry in Notes."
+               Margin="0,14,0,0" TextWrapping="Wrap" Foreground="#496457"/>
+    <TextBlock x:Name="Problem" Margin="0,5,0,0" TextWrapping="Wrap" Foreground="#792D27" AutomationProperties.LiveSetting="Polite"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,11,0,0">
+      <Button Content="Cancel" Padding="12,7" IsCancel="True" Margin="0,0,8,0"/>
+      <Button x:Name="Void" Content="Void entry" Padding="12,7" Margin="0,0,8,0"/>
+      <Button x:Name="Apply" Content="Save correction" Padding="12,7" IsDefault="True" Background="#1E6855" Foreground="White"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

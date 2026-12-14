@@ -1,0 +1,32 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Batch stocktake" Width="760" Height="550" MinWidth="550" MinHeight="410" WindowStartupLocation="CenterOwner" Background="#F1F5F3">
+  <DockPanel Margin="17">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Text="Batch stocktake" FontSize="23" FontWeight="SemiBold"/>
+      <TextBlock Text="Enter counts for the items you checked. Leave the other rows blank." Margin="0,3,0,9"/>
+      <DockPanel Margin="0,0,0,8">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
+          <TextBlock Text="Count date" VerticalAlignment="Center" Margin="0,0,6,0"/>
+          <DatePicker x:Name="Day" Width="126"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Left" Text="Default reason" VerticalAlignment="Center" Margin="0,0,6,0"/>
+        <TextBox x:Name="Reason" Text="Routine stocktake" Padding="5"/>
+      </DockPanel>
+    </StackPanel>
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <Button x:Name="Save" DockPanel.Dock="Right" Content="Approve batch" Padding="11,6" IsEnabled="False" Margin="6,0,0,0"/>
+      <Button x:Name="Preview" DockPanel.Dock="Right" Content="Preview counts" Padding="11,6"/>
+      <TextBlock x:Name="Status" TextWrapping="Wrap" VerticalAlignment="Center"/>
+    </DockPanel>
+    <DataGrid x:Name="Counts" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" AlternatingRowBackground="#EAF3EE">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Item" Binding="{Binding Item}" Width="2*" IsReadOnly="True"/>
+        <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="66" IsReadOnly="True"/>
+        <DataGridTextColumn Header="Excel" Binding="{Binding OnHand}" Width="62" IsReadOnly="True"/>
+        <DataGridTextColumn Header="Shelf count" Binding="{Binding Shelf}" Width="89"/>
+        <DataGridTextColumn Header="Adjustment" Binding="{Binding Delta}" Width="85" IsReadOnly="True"/>
+        <DataGridTextColumn Header="Reason (optional)" Binding="{Binding Reason}" Width="*"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

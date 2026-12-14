@@ -1,0 +1,30 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Receive several items" Width="800" Height="560" MinWidth="580" MinHeight="410" WindowStartupLocation="CenterOwner" Background="#F1F5F3">
+  <DockPanel Margin="17">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Text="Receive several items" FontSize="23" FontWeight="SemiBold"/>
+      <TextBlock Text="Enter a quantity for each item on this delivery. Total paid is per line." Margin="0,3,0,8"/>
+      <UniformGrid Columns="4" Margin="0,0,0,8">
+        <StackPanel Margin="0,0,6,0"><TextBlock Text="Supplier"/><ComboBox x:Name="Supplier" IsEditable="True"/></StackPanel>
+        <StackPanel Margin="0,0,6,0"><TextBlock Text="Purchased by"/><ComboBox x:Name="Buyer" IsEditable="True"/></StackPanel>
+        <StackPanel Margin="0,0,6,0"><TextBlock Text="Invoice reference"/><TextBox x:Name="Invoice" Padding="3"/></StackPanel>
+        <StackPanel><TextBlock Text="Date"/><DatePicker x:Name="Day"/></StackPanel>
+      </UniformGrid>
+    </StackPanel>
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <Button x:Name="Save" DockPanel.Dock="Right" Content="Save delivery" Padding="11,6" IsEnabled="False" Margin="7,0,0,0"/>
+      <Button x:Name="Preview" DockPanel.Dock="Right" Content="Preview delivery" Padding="11,6"/>
+      <TextBlock x:Name="Status" TextWrapping="Wrap" VerticalAlignment="Center"/>
+    </DockPanel>
+    <DataGrid x:Name="Lines" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" AlternatingRowBackground="#EAF3EE">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Item" Binding="{Binding Item}" Width="*" IsReadOnly="True"/>
+        <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="68" IsReadOnly="True"/>
+        <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="71"/>
+        <DataGridTextColumn Header="Unit cost (R)" Binding="{Binding Price}" Width="92"/>
+        <DataGridTextColumn Header="Total paid (R)" Binding="{Binding Paid}" Width="96"/>
+        <DataGridTextColumn Header="Total (R)" Binding="{Binding Total, StringFormat={}{0:0.00}}" Width="85" IsReadOnly="True"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

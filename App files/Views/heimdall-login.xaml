@@ -1,0 +1,54 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Heimdall" Width="420" SizeToContent="Height" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" Background="#F4F2EC" FontFamily="Segoe UI" FontSize="14">
+  <Window.Resources>
+    <Style TargetType="TextBox"><Setter Property="Padding" Value="8,6"/></Style>
+    <Style TargetType="PasswordBox"><Setter Property="Padding" Value="8,6"/></Style>
+    <Style TargetType="Label"><Setter Property="Padding" Value="0,0,0,4"/></Style>
+    <Style TargetType="Button"><Setter Property="Padding" Value="14,7"/></Style>
+  </Window.Resources>
+  <StackPanel Margin="25">
+    <Border Background="#1C2926" BorderBrush="#CDA966" BorderThickness="0,0,0,3" CornerRadius="12" Padding="16" Margin="0,0,0,18">
+      <DockPanel>
+        <Image x:Name="BrandLogo" Width="48" Height="48" DockPanel.Dock="Left" Margin="0,0,12,0"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="Heimdall" Foreground="#FFF4D4" FontSize="31" FontWeight="Bold"/>
+          <TextBlock Text="Office supplies" Foreground="#CEE5D8"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <TextBlock x:Name="Heading" Text="Sign in" FontSize="22" FontWeight="Bold" Foreground="#202C27" Margin="0,0,0,12"/>
+    <StackPanel x:Name="WorkspaceChoice" Margin="0,0,0,12">
+      <Label Content="_Open workspace" Target="{Binding ElementName=LoginWorkspace}"/>
+      <ComboBox x:Name="LoginWorkspace" SelectedIndex="0" Padding="8,5" AutomationProperties.Name="Sign-in workspace">
+        <ComboBoxItem Content="Stock management"/>
+        <ComboBoxItem Content="Requests and suggestions"/>
+      </ComboBox>
+    </StackPanel>
+    <Label Content="_Username" Target="{Binding ElementName=UserName}"/>
+    <TextBox x:Name="UserName" MaxLength="40" AutomationProperties.Name="Username"/>
+    <TextBlock x:Name="UsernameHint" Text="Use your name, for example James Smith."
+               Foreground="#36574D" Visibility="Collapsed" Margin="0,4,0,0"/>
+    <Border Height="12"/>
+    <Label Content="_Password" Target="{Binding ElementName=Secret}"/>
+    <PasswordBox x:Name="Secret" MaxLength="128" AutomationProperties.Name="Password"/>
+    <StackPanel x:Name="FirstSetup" Visibility="Collapsed" Margin="0,12,0,0">
+      <Label Content="_Confirm password" Target="{Binding ElementName=Confirm}"/>
+      <PasswordBox x:Name="Confirm" MaxLength="128" AutomationProperties.Name="Confirm password"/>
+      <TextBlock x:Name="PasswordHelp" Text="Use at least 6 characters. Letters or numbers alone are fine. You can add staff accounts after signing in."
+                 Foreground="#36574D" TextWrapping="Wrap" Margin="0,8,0,0"/>
+    </StackPanel>
+    <CheckBox x:Name="RememberUsername" Content="_Remember my username" Margin="0,13,0,0"
+              ToolTip="Fill in your username next time. Heimdall signs out when you close it."/>
+    <TextBlock x:Name="Status" Foreground="#962F32" TextWrapping="Wrap" Margin="0,12,0,6"
+               AutomationProperties.LiveSetting="Polite"/>
+    <DockPanel LastChildFill="False">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button Content="Cancel" IsCancel="True" Margin="0,0,8,0"/>
+        <Button x:Name="Submit" Content="Sign in" IsDefault="True" Background="#EBC67D" BorderBrush="#DEB260" Foreground="#302619" FontWeight="SemiBold"/>
+      </StackPanel>
+      <Button x:Name="CreateUser" Content="Create _user account" HorizontalAlignment="Left"/>
+    </DockPanel>
+  </StackPanel>
+</Window>

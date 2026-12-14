@@ -1,0 +1,14 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Repair usage names" Width="500" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" Background="#F1F5F3">
+  <StackPanel Margin="21">
+    <TextBlock Text="Repair usage names" FontSize="21" FontWeight="SemiBold"/>
+    <TextBlock Text="Choose the same item and unit. Preview how matching its old usage affects stock." Margin="0,5,0,10" TextWrapping="Wrap"/>
+    <TextBlock Text="Old name in Usage Log"/><ComboBox x:Name="Old" Padding="4"/>
+    <TextBlock Text="Stock item" Margin="0,9,0,3"/><ComboBox x:Name="Target" DisplayMemberPath="Item" Padding="4"/>
+    <TextBlock x:Name="Status" Margin="0,10,0,0" TextWrapping="Wrap"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,11,0,0">
+      <Button x:Name="Preview" Content="Preview repair" Padding="10,5" Margin="0,0,6,0"/>
+      <Button x:Name="Save" Content="Save repair" Padding="10,5" IsEnabled="False"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

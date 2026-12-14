@@ -1,0 +1,22 @@
+HEIMDALL | SEND OFF
+
+1. Extract the whole ZIP to a folder you can keep. Heimdall needs Windows,
+   Windows PowerShell and the desktop version of Microsoft Excel.
+2. Double-click Start Heimdall.cmd. On a fresh Windows profile, create the
+   first administrator account when prompted.
+3. Select Consumables or Stationery. Check the workbook path shown in Heimdall.
+   The copies in this package are in Workbooks. If Heimdall remembers a
+   different workbook on this computer, use Browse to select the correct copy.
+
+Included
+- App files. The Heimdall scripts, windows, icon, weekly guide and workbook
+  path configuration.
+- Workbooks. Copies of the two linked VonD Excel trackers. Their configuration
+  uses relative paths so the complete folder can be moved to another computer.
+- Stock Request Form.html. The shareable stock request form.
+
+These Excel files are snapshots of the linked VonD trackers. Changes to the
+packaged copies do not update the original OneDrive workbooks. For shared
+operations, use Browse to select the agreed shared workbook and grant access
+through OneDrive as needed. User accounts, local activity logs, saved requests
+and machine-specific shortcuts are stored separately from this package.

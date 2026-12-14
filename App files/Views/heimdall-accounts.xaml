@@ -1,0 +1,61 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Heimdall accounts" Width="580" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" Background="#F4F2EC" FontFamily="Segoe UI" FontSize="14">
+  <Window.Resources>
+    <Style TargetType="Button"><Setter Property="Padding" Value="10,6"/></Style>
+    <Style TargetType="TextBox"><Setter Property="Padding" Value="6,4"/></Style>
+    <Style TargetType="PasswordBox"><Setter Property="Padding" Value="6,4"/></Style>
+    <Style TargetType="Label"><Setter Property="Padding" Value="0,0,0,4"/></Style>
+  </Window.Resources>
+  <StackPanel Margin="22">
+    <TextBlock Text="Manage accounts" Foreground="#202C27" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
+    <DataGrid x:Name="Accounts" Height="150" AutoGenerateColumns="False" IsReadOnly="True"
+              CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column" AutomationProperties.Name="Accounts">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Username" Binding="{Binding Name}" Width="*"/>
+        <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="90"/>
+        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="104"/>
+      </DataGrid.Columns>
+    </DataGrid>
+    <WrapPanel Margin="0,8,0,15">
+      <Button x:Name="ToggleAccount" Content="Enable or disable selected" IsEnabled="False" Margin="0,0,8,0"/>
+      <ComboBox x:Name="SelectedRole" Width="95" Margin="0,0,8,0" IsEnabled="False" AutomationProperties.Name="Selected account role">
+        <ComboBoxItem Content="User"/><ComboBoxItem Content="Staff"/><ComboBoxItem Content="Admin"/>
+      </ComboBox>
+      <Button x:Name="ChangeRole" Content="Change role" IsEnabled="False"/>
+    </WrapPanel>
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <StackPanel Margin="0,0,0,10">
+        <Label Content="_New username" Target="{Binding ElementName=NewName}"/>
+        <TextBox x:Name="NewName" MaxLength="40" AutomationProperties.Name="New username"/>
+      </StackPanel>
+      <StackPanel Grid.Column="2" Margin="0,0,0,10">
+        <Label Content="New account _role" Target="{Binding ElementName=NewRole}"/>
+        <ComboBox x:Name="NewRole" SelectedIndex="0" Padding="6,4" AutomationProperties.Name="New account role">
+          <ComboBoxItem Content="User"/><ComboBoxItem Content="Staff"/><ComboBoxItem Content="Admin"/>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Grid.Row="1">
+        <Label Content="_Password" Target="{Binding ElementName=NewPassword}"/>
+        <PasswordBox x:Name="NewPassword" MaxLength="128" AutomationProperties.Name="Password"/>
+      </StackPanel>
+      <StackPanel Grid.Row="1" Grid.Column="2">
+        <Label Content="_Confirm password" Target="{Binding ElementName=ConfirmPassword}"/>
+        <PasswordBox x:Name="ConfirmPassword" MaxLength="128" AutomationProperties.Name="Confirm password"/>
+      </StackPanel>
+    </Grid>
+    <TextBlock Text="User submits requests and suggestions. Staff can also log stock. Admin manages approvals and settings."
+               Foreground="#36574D" TextWrapping="Wrap" Margin="0,9,0,0"/>
+    <TextBlock Text="Use at least 6 characters. Letters or numbers alone are fine. To reset a password, select an account and enter its new password twice."
+               Foreground="#36574D" TextWrapping="Wrap" Margin="0,8,0,0"/>
+    <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,7,0,10" AutomationProperties.LiveSetting="Polite"/>
+    <DockPanel LastChildFill="False">
+      <Button x:Name="AddAccount" Content="Add account" Background="#EBC67D" BorderBrush="#DEB260" Foreground="#302619" Margin="0,0,8,0"/>
+      <Button x:Name="ResetPassword" Content="Reset selected password" IsEnabled="False"/>
+      <Button DockPanel.Dock="Right" Content="Close" IsCancel="True"/>
+    </DockPanel>
+  </StackPanel>
+</Window>

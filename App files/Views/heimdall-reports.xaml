@@ -1,0 +1,16 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Heimdall reports" Width="720" Height="465" WindowStartupLocation="CenterOwner">
+ <DockPanel Margin="16">
+   <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+     <Button x:Name="Export" DockPanel.Dock="Right" Content="Export CSV" Padding="8,5"/>
+     <DatePicker x:Name="Month" DockPanel.Dock="Right" Width="130" Margin="7,0,7,0"/>
+     <ComboBox x:Name="Kind" SelectedIndex="0">
+       <ComboBoxItem Content="Spend by supplier and category"/>
+       <ComboBoxItem Content="Usage by person"/>
+       <ComboBoxItem Content="Price spikes"/>
+     </ComboBox>
+   </DockPanel>
+   <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="0,7,0,0" TextWrapping="Wrap"/>
+   <DataGrid x:Name="Rows" IsReadOnly="True" AutoGenerateColumns="True" CanUserAddRows="False"/>
+ </DockPanel>
+</Window>
