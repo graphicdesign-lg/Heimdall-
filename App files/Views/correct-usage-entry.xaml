@@ -2,7 +2,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Correct usage entry" Width="490" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        FontFamily="Segoe UI" FontSize="14" Background="#F2F5F3" Foreground="#203831">
+        FontFamily="Segoe UI" FontSize="14" Background="#1C1C20" Foreground="#6EE7B7"><Window.Resources>
+    <Style TargetType="ComboBox"><Setter Property="Background" Value="#111113"/><Setter Property="Foreground" Value="#E5E7EB"/><Setter Property="BorderBrush" Value="#2A2A2D"/></Style>
+    <Style TargetType="PasswordBox"><Setter Property="Background" Value="#111113"/><Setter Property="Foreground" Value="#E5E7EB"/><Setter Property="BorderBrush" Value="#2A2A2D"/></Style>
+    <Style TargetType="TextBox"><Setter Property="Background" Value="#111113"/><Setter Property="Foreground" Value="#E5E7EB"/><Setter Property="BorderBrush" Value="#2A2A2D"/></Style><SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#1A1A1E"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlLightBrushKey}" Color="#24242A"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlLightLightBrushKey}" Color="#2E2E35"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkBrushKey}" Color="#0C0C0E"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkDarkBrushKey}" Color="#050505"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#E5E7EB"/><SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#111113"/><SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#E5E7EB"/><SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#11B5D8"/><SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#001015"/><SolidColorBrush x:Key="{x:Static SystemColors.GrayTextBrushKey}" Color="#6B7280"/></Window.Resources>
   <StackPanel Margin="22">
     <TextBlock x:Name="Source" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
     <Label Target="{Binding ElementName=Date}" Content="_Date taken" Padding="0,12,0,4"/>
@@ -18,12 +21,12 @@
     <Label Content="Reason or void reason" Padding="0,9,0,3"/>
     <TextBox x:Name="Reason" Padding="6"/>
     <TextBlock Text="Corrections and voids keep the previous entry in Notes."
-               Margin="0,14,0,0" TextWrapping="Wrap" Foreground="#496457"/>
-    <TextBlock x:Name="Problem" Margin="0,5,0,0" TextWrapping="Wrap" Foreground="#792D27" AutomationProperties.LiveSetting="Polite"/>
+               Margin="0,14,0,0" TextWrapping="Wrap" Foreground="#E5E7EB"/>
+    <TextBlock x:Name="Problem" Margin="0,5,0,0" TextWrapping="Wrap" Foreground="#FF9B8A" AutomationProperties.LiveSetting="Polite"/>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,11,0,0">
       <Button Content="Cancel" Padding="12,7" IsCancel="True" Margin="0,0,8,0"/>
       <Button x:Name="Void" Content="Void entry" Padding="12,7" Margin="0,0,8,0"/>
-      <Button x:Name="Apply" Content="Save correction" Padding="12,7" IsDefault="True" Background="#1E6855" Foreground="White"/>
+      <Button x:Name="Apply" Content="Save correction" Padding="12,7" IsDefault="True" Background="#17453A" Foreground="White"/>
     </StackPanel>
   </StackPanel>
 </Window>

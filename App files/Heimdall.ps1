@@ -124,10 +124,10 @@ $controls.UsageDate.SelectedDate = (Get-LocalTime).Date
 
 function Set-HeimdallStatus([string]$Message, [string]$Kind = '') {
     $colors = switch ($Kind) {
-        'Saved' { @('#E5F3E9','#21583B') }
-        'Error' { @('#FCEAE6','#792D27') }
-        'Warning' { @('#FFF2DA','#704717') }
-        default { @('Transparent','#18342B') }
+        'Saved' { @('#0F2A1F','#6EE7B7') }
+        'Error' { @('#2A1512','#FF9B8A') }
+        'Warning' { @('#2B2414','#F5C978') }
+        default { @('Transparent','#E5E7EB') }
     }
     $controls.StatusPanel.Background = $colors[0]
     $controls.Status.Foreground = $colors[1]
@@ -426,11 +426,11 @@ function Select-Tracker([bool]$LoadStock) {
     $controls.Location.Text = ''
     $controls.Reason.Text = ''
     if ($state.Tracker -eq 'Stationery') {
-        Set-TrackerPalette '#654779' '#F2EAF7' '#E6D6EF'
+        Set-TrackerPalette '#8A5CFF' '#1E1733' '#3A2C66'
         $controls.TrackerDescription.Text = 'Stationery inventory'
         $controls.Example.Text = 'Example: Alex took 1 small black envelope.'
     } else {
-        Set-TrackerPalette '#17624F' '#E3F2EA' '#C5DFD3'
+        Set-TrackerPalette '#11B5D8' '#0E2A33' '#17485A'
         $controls.TrackerDescription.Text = 'Kitchen and office consumables'
         $controls.Example.Text = 'Example: Alex took 2 milk and 1 sugar.'
     }
@@ -977,7 +977,7 @@ function Update-HeimdallAccess {
     $controls.RenameItem.IsEnabled = $controls.EditReorder.IsEnabled
     if (-not $admin -and $controls.StocktakeTab.IsSelected) { $controls.TakeTab.IsSelected = $true }
     if ($requestOnly) {
-        Set-TrackerPalette '#17624F' '#E3F2EA' '#C5DFD3'
+        Set-TrackerPalette '#11B5D8' '#0E2A33' '#17485A'
         $controls.TrackerDescription.Text = 'Requests and suggestions'
         Show-HeimdallPage Requests
     } else {
