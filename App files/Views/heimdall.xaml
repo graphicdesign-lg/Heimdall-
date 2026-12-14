@@ -1,33 +1,33 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Heimdall" Width="1460" Height="920" MinWidth="760" MinHeight="540"
-        Background="#F4F2EC" FontFamily="Segoe UI" FontSize="14" Foreground="#202C27"
+        Background="#0A0A0C" FontFamily="Segoe UI" FontSize="14" Foreground="#E5E7EB"
         WindowStartupLocation="CenterScreen">
-  <Window.Resources>
-    <SolidColorBrush x:Key="AccentBrush" Color="#17624F"/>
-    <SolidColorBrush x:Key="AccentSoft" Color="#E3F2EA"/>
-    <SolidColorBrush x:Key="AccentBorder" Color="#C5DFD3"/>
-    <SolidColorBrush x:Key="GoldBrush" Color="#EBC67D"/>
-    <SolidColorBrush x:Key="RailBrush" Color="#1C2926"/>
+  <Window.Resources><SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#1A1A1E"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlLightBrushKey}" Color="#24242A"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlLightLightBrushKey}" Color="#2E2E35"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkBrushKey}" Color="#0C0C0E"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkDarkBrushKey}" Color="#050505"/><SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#E5E7EB"/><SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#111113"/><SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#E5E7EB"/><SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#11B5D8"/><SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#001015"/><SolidColorBrush x:Key="{x:Static SystemColors.GrayTextBrushKey}" Color="#6B7280"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#11B5D8"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#0E2A33"/>
+    <SolidColorBrush x:Key="AccentBorder" Color="#17485A"/>
+    <SolidColorBrush x:Key="GoldBrush" Color="#2B2414"/>
+    <SolidColorBrush x:Key="RailBrush" Color="#050505"/>
     <Style TargetType="Button">
       <Setter Property="Padding" Value="13,7"/>
       <Setter Property="MinHeight" Value="35"/>
-      <Setter Property="Background" Value="#FBFAF6"/>
-      <Setter Property="Foreground" Value="#202C27"/>
-      <Setter Property="BorderBrush" Value="#D9D8CF"/>
+      <Setter Property="Background" Value="#272727"/>
+      <Setter Property="Foreground" Value="#E5E7EB"/>
+      <Setter Property="BorderBrush" Value="#18181B"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="HorizontalContentAlignment" Value="Center"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="ButtonSurface" CornerRadius="8" BorderThickness="1" Padding="{TemplateBinding Padding}"
+            <Border x:Name="ButtonSurface" CornerRadius="12" BorderThickness="1" Padding="{TemplateBinding Padding}"
                     BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
               <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="ButtonSurface" Property="BorderBrush" Value="#9A7E44"/>
+                <Setter TargetName="ButtonSurface" Property="BorderBrush" Value="#4A4A4A"/>
                 <Setter TargetName="ButtonSurface" Property="Opacity" Value="0.89"/>
               </Trigger>
               <Trigger Property="IsPressed" Value="True">
@@ -35,7 +35,7 @@
               </Trigger>
               <Trigger Property="IsKeyboardFocused" Value="True">
                 <Setter TargetName="ButtonSurface" Property="BorderThickness" Value="2"/>
-                <Setter TargetName="ButtonSurface" Property="BorderBrush" Value="#977238"/>
+                <Setter TargetName="ButtonSurface" Property="BorderBrush" Value="#454545"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False">
                 <Setter TargetName="ButtonSurface" Property="Opacity" Value="0.68"/>
@@ -47,25 +47,25 @@
     </Style>
     <Style x:Key="SaveButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
       <Setter Property="Background" Value="{StaticResource GoldBrush}"/>
-      <Setter Property="BorderBrush" Value="#DEB260"/>
-      <Setter Property="Foreground" Value="#302619"/>
+      <Setter Property="BorderBrush" Value="#1D1D1D"/>
+      <Setter Property="Foreground" Value="#F5C978"/>
       <Style.Triggers>
         <Trigger Property="IsEnabled" Value="False">
-          <Setter Property="Background" Value="#EFEEE8"/>
-          <Setter Property="BorderBrush" Value="#D6D3C8"/>
-          <Setter Property="Foreground" Value="#5C635C"/>
+          <Setter Property="Background" Value="#1B1B1F"/>
+          <Setter Property="BorderBrush" Value="#17171A"/>
+          <Setter Property="Foreground" Value="#E5E7EB"/>
         </Trigger>
       </Style.Triggers>
     </Style>
     <Style x:Key="RailButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-      <Setter Property="Background" Value="#293A34"/>
-      <Setter Property="BorderBrush" Value="#42544D"/>
+      <Setter Property="Background" Value="#1E2926"/>
+      <Setter Property="BorderBrush" Value="#2D3935"/>
       <Setter Property="Foreground" Value="#F4F3EA"/>
     </Style>
     <Style x:Key="MetricButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-      <Setter Property="Background" Value="#F6F7F2"/>
-      <Setter Property="BorderBrush" Value="#E0E1D6"/>
-      <Setter Property="Foreground" Value="#263B33"/>
+      <Setter Property="Background" Value="#1D1D20"/>
+      <Setter Property="BorderBrush" Value="#19191C"/>
+      <Setter Property="Foreground" Value="#6EE7B7"/>
       <Setter Property="MinHeight" Value="84"/>
       <Setter Property="HorizontalContentAlignment" Value="Left"/>
       <Setter Property="Padding" Value="15,10"/>
@@ -73,7 +73,7 @@
     <Style x:Key="PageHeading" TargetType="TextBlock">
       <Setter Property="FontSize" Value="28"/>
       <Setter Property="FontWeight" Value="Bold"/>
-      <Setter Property="Foreground" Value="#202C27"/>
+      <Setter Property="Foreground" Value="#E5E7EB"/>
       <Setter Property="VerticalAlignment" Value="Center"/>
       <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
@@ -83,7 +83,7 @@
       <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
     </Style>
     <Style TargetType="TabItem">
-      <Setter Property="Foreground" Value="#4B6459"/>
+      <Setter Property="Foreground" Value="#E5E7EB"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Margin" Value="0,0,5,4"/>
       <Setter Property="Cursor" Value="Hand"/>
@@ -91,17 +91,17 @@
         <Setter.Value>
           <ControlTemplate TargetType="TabItem">
             <Border x:Name="TabSurface" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
-                    Padding="{TemplateBinding Padding}" CornerRadius="8">
+                    Padding="{TemplateBinding Padding}" CornerRadius="12">
               <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabSurface" Property="Background" Value="#F0F5F2"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabSurface" Property="Background" Value="#1C1C20"/></Trigger>
               <Trigger Property="IsSelected" Value="True">
                 <Setter TargetName="TabSurface" Property="Background" Value="{DynamicResource AccentSoft}"/>
                 <Setter TargetName="TabSurface" Property="BorderBrush" Value="{DynamicResource AccentBorder}"/>
                 <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
               </Trigger>
-              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="TabSurface" Property="BorderBrush" Value="#6887AD"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="TabSurface" Property="BorderBrush" Value="#10151E"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -128,7 +128,7 @@
         <Setter.Value>
           <ControlTemplate TargetType="RadioButton">
             <Border x:Name="Surface" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
-                    Padding="10,7" CornerRadius="8">
+                    Padding="10,7" CornerRadius="12">
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="4"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                 <Border x:Name="Marker" Background="Transparent" CornerRadius="2" Margin="0,2"/>
@@ -137,16 +137,16 @@
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Surface" Property="Background" Value="#2C423A"/>
+                <Setter TargetName="Surface" Property="Background" Value="#202D29"/>
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
                 <Setter TargetName="Surface" Property="Background" Value="{StaticResource GoldBrush}"/>
-                <Setter TargetName="Surface" Property="BorderBrush" Value="#E2B569"/>
-                <Setter TargetName="Marker" Property="Background" Value="#53683E"/>
-                <Setter Property="Foreground" Value="#26332B"/>
+                <Setter TargetName="Surface" Property="BorderBrush" Value="#1E1E1E"/>
+                <Setter TargetName="Marker" Property="Background" Value="#38452C"/>
+                <Setter Property="Foreground" Value="#E5E7EB"/>
               </Trigger>
               <Trigger Property="IsKeyboardFocused" Value="True">
-                <Setter TargetName="Surface" Property="BorderBrush" Value="#FFF1D2"/>
+                <Setter TargetName="Surface" Property="BorderBrush" Value="#2A2A2A"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.55"/></Trigger>
             </ControlTemplate.Triggers>
@@ -155,42 +155,47 @@
       </Setter>
     </Style>
     <Style x:Key="WorkspaceCard" TargetType="Border">
-      <Setter Property="Background" Value="White"/>
+      <Setter Property="Background" Value="#111113"/>
       <Setter Property="CornerRadius" Value="16"/>
       <Setter Property="BorderThickness" Value="1"/>
-      <Setter Property="BorderBrush" Value="#DEDED2"/>
+      <Setter Property="BorderBrush" Value="#18181C"/>
       <Setter Property="Padding" Value="16"/>
     </Style>
     <Style TargetType="TextBox">
       <Setter Property="Padding" Value="8,6"/>
       <Setter Property="MinHeight" Value="34"/>
-      <Setter Property="BorderBrush" Value="#D2D4C9"/>
-      <Setter Property="Foreground" Value="#203831"/>
+      <Setter Property="BorderBrush" Value="#17171A"/>
+      <Setter Property="Foreground" Value="#E5E7EB"/>
     </Style>
     <Style x:Key="FieldLabel" TargetType="Label">
       <Setter Property="Padding" Value="0,0,0,5"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
-      <Setter Property="Foreground" Value="#29483D"/>
+      <Setter Property="Foreground" Value="#6EE7B7"/>
     </Style>
     <Style x:Key="UsageChoice" TargetType="ComboBox">
       <Setter Property="Padding" Value="8,6"/>
       <Setter Property="MinHeight" Value="34"/>
       <Setter Property="IsEditable" Value="True"/>
       <Setter Property="IsTextSearchEnabled" Value="False"/>
-      <Setter Property="BorderBrush" Value="#D2D4C9"/>
+      <Setter Property="BorderBrush" Value="#17171A"/>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Background" Value="#111113"/>
+      <Setter Property="Foreground" Value="#E5E7EB"/>
+      <Setter Property="BorderBrush" Value="#2A2A2D"/>
     </Style>
     <Style TargetType="DataGridColumnHeader">
-      <Setter Property="Background" Value="#EFEFE7"/>
-      <Setter Property="Foreground" Value="#3F4A43"/>
+      <Setter Property="Background" Value="#1B1B1F"/>
+      <Setter Property="Foreground" Value="#E5E7EB"/>
       <Setter Property="Padding" Value="7,8"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
     <Style TargetType="DataGrid">
-      <Setter Property="Background" Value="White"/>
+      <Setter Property="Background" Value="#111113"/>
       <Setter Property="FontWeight" Value="Normal"/>
-      <Setter Property="BorderBrush" Value="#E0E0D6"/>
-      <Setter Property="HorizontalGridLinesBrush" Value="#E7E8E0"/>
-      <Setter Property="AlternatingRowBackground" Value="#F8F8F4"/>
+      <Setter Property="BorderBrush" Value="#19191C"/>
+      <Setter Property="HorizontalGridLinesBrush" Value="#1A1A1E"/>
+      <Setter Property="AlternatingRowBackground" Value="#1D1D21"/>
       <Setter Property="GridLinesVisibility" Value="Horizontal"/>
       <Setter Property="HeadersVisibility" Value="Column"/>
       <Setter Property="IsReadOnly" Value="True"/>
@@ -203,15 +208,15 @@
   </Window.Resources>
   <Grid>
   <ScrollViewer x:Name="WorkspaceScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
-  <Grid x:Name="WorkspaceLayout" Background="#F4F2EC" MinWidth="760" MinHeight="720"
+  <Grid x:Name="WorkspaceLayout" Background="#252525" MinWidth="760" MinHeight="720"
         Width="{Binding ViewportWidth, ElementName=WorkspaceScroll}" Height="{Binding ViewportHeight, ElementName=WorkspaceScroll}">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
     </Grid.RowDefinitions>
-    <Border BorderBrush="#CDA966" BorderThickness="0,0,0,2" Padding="24,13,24,14">
+    <Border BorderBrush="#1B1B1B" BorderThickness="0,0,0,2" Padding="24,13,24,14">
       <Border.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-          <GradientStop Color="#15221F" Offset="0"/><GradientStop Color="#29463B" Offset="1"/>
+          <GradientStop Color="#0E0E10" Offset="0"/><GradientStop Color="#17171B" Offset="1"/>
         </LinearGradientBrush>
       </Border.Background>
       <DockPanel LastChildFill="True">
@@ -242,10 +247,10 @@
         <ColumnDefinition x:Name="SidebarColumn" Width="174"/><ColumnDefinition x:Name="SidebarGap" Width="14"/><ColumnDefinition Width="*"/>
       </Grid.ColumnDefinitions>
       <Border x:Name="Sidebar" Style="{StaticResource WorkspaceCard}" Padding="10,14"
-              Background="{StaticResource RailBrush}" BorderBrush="#283C35">
+              Background="{StaticResource RailBrush}" BorderBrush="#1D2A26">
         <DockPanel>
           <StackPanel DockPanel.Dock="Bottom">
-            <Separator Margin="4,8" Background="#42544D"/>
+            <Separator Margin="4,8" Background="#2D3935"/>
             <Button x:Name="ManageAccounts" Content="Manage accounts" Margin="0,0,0,6" Style="{StaticResource RailButton}"/>
             <Button x:Name="OpenAudit" Content="Audit log" Margin="0,0,0,6" Visibility="Collapsed" Style="{StaticResource RailButton}"/>
             <Button x:Name="Settings" Content="Settings" Style="{StaticResource RailButton}"/>
@@ -257,7 +262,7 @@
             <RadioButton x:Name="NavActivity" Tag="Activity" Content="Recent _activity" Style="{StaticResource SidebarLink}"/>
             <RadioButton x:Name="NavRequests" Tag="Requests" Content="Re_quests" Style="{StaticResource SidebarLink}"/>
             <RadioButton x:Name="NavHealth" Tag="Health" Content="Health _check" Style="{StaticResource SidebarLink}"/>
-            <Separator Margin="4,9" Background="#42544D"/>
+            <Separator Margin="4,9" Background="#2D3935"/>
             <RadioButton x:Name="NavTake" Tag="Take" Content="_Log usage" Style="{StaticResource SidebarLink}"/>
             <RadioButton x:Name="NavReceive" Tag="Receive" Content="_Receive stock" Style="{StaticResource SidebarLink}"/>
             <RadioButton x:Name="NavStocktake" Tag="Stocktake" Content="Stockta_ke" Style="{StaticResource SidebarLink}"/>
@@ -273,7 +278,7 @@
               <Expander.Header>
                 <TextBlock x:Name="WorkbookName" FontWeight="SemiBold" TextWrapping="Wrap"/>
               </Expander.Header>
-              <TextBox x:Name="WorkbookPath" IsReadOnly="True" Background="#F8FAF9" TextWrapping="Wrap"
+              <TextBox x:Name="WorkbookPath" IsReadOnly="True" Background="#1D1D21" TextWrapping="Wrap"
                        FontSize="13" Padding="8,4" Margin="0,5,0,0" AutomationProperties.Name="Active workbook path"/>
             </Expander>
           </DockPanel>
@@ -287,10 +292,10 @@
           <TextBlock x:Name="EntryTitle" Text="Log usage" Style="{StaticResource PageHeading}" Margin="0,0,0,8"/>
           <TabControl Grid.Row="1" x:Name="EntryMode" Style="{StaticResource PageHost}" SelectedIndex="0">
             <TabItem x:Name="TakeTab" Header="Take" Padding="11,7">
-            <TabControl x:Name="TakeMode" BorderThickness="0" Background="White" Padding="0" SelectedIndex="0">
+            <TabControl x:Name="TakeMode" BorderThickness="0" Background="#111113" Padding="0" SelectedIndex="0">
             <TabItem x:Name="QuickTab" Header="Quick entry" Padding="9,7">
               <StackPanel Margin="0,4,0,0">
-                <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" CornerRadius="10" Padding="10,6">
+                <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" CornerRadius="14" Padding="10,6">
                   <StackPanel>
                     <Label Target="{Binding ElementName=QuickItem}" Content="What _item was taken?" Style="{StaticResource FieldLabel}"/>
                     <ComboBox x:Name="QuickItem" DisplayMemberPath="Item" SelectedValuePath="Item" IsTextSearchEnabled="True"
@@ -322,14 +327,14 @@
               <StackPanel Margin="0,8,0,0">
                 <Label Target="{Binding ElementName=Message}" Content="_What was taken?" Style="{StaticResource FieldLabel}"/>
                 <TextBox x:Name="Message" TextWrapping="Wrap"/>
-                <TextBlock x:Name="Example" Foreground="#496457" Margin="0,7,0,0" TextWrapping="Wrap"/>
+                <TextBlock x:Name="Example" Foreground="#E5E7EB" Margin="0,7,0,0" TextWrapping="Wrap"/>
               </StackPanel>
             </TabItem>
             </TabControl>
             </TabItem>
             <TabItem x:Name="ReceiveTab" Header="Receive stock" Padding="9,7">
               <StackPanel Margin="0,4,0,0">
-                <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" CornerRadius="10" Padding="10,6">
+                <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" CornerRadius="14" Padding="10,6">
                   <StackPanel>
                     <DockPanel Margin="0,0,0,4">
                       <CheckBox x:Name="ReceiveNewProduct" DockPanel.Dock="Right" Content="_New product" VerticalAlignment="Center"/>
@@ -412,7 +417,7 @@
             </TabItem>
             <TabItem x:Name="StocktakeTab" Header="Stocktake" Padding="9,7">
               <StackPanel Margin="0,4,0,0">
-                <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" CornerRadius="10" Padding="10,6">
+                <Border Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentBorder}" BorderThickness="1" CornerRadius="14" Padding="10,6">
                   <StackPanel>
                     <Label Target="{Binding ElementName=StocktakeItem}" Content="_Item counted" Style="{StaticResource FieldLabel}"/>
                     <ComboBox x:Name="StocktakeItem" DisplayMemberPath="Item" IsTextSearchEnabled="True"
@@ -456,7 +461,7 @@
               <DatePicker x:Name="UsageDate" Width="138" VerticalAlignment="Center"/>
             </StackPanel>
           </DockPanel>
-          <Border Grid.Row="4" CornerRadius="8,8,0,0" Background="#F1F6F3" Padding="9,5">
+          <Border Grid.Row="4" CornerRadius="8,8,0,0" Background="#1C1C20" Padding="9,5">
             <TextBlock x:Name="PreviewContext" Text="Entries to save" FontWeight="SemiBold" TextWrapping="Wrap"/>
           </Border>
           <DataGrid Grid.Row="5" x:Name="Rows" AutomationProperties.Name="Entries to save">
@@ -508,19 +513,19 @@
               <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,16">
                 <Button x:Name="OverviewStock" Style="{StaticResource MetricButton}" Margin="0,0,8,0">
                   <StackPanel>
-                    <TextBlock Text="Stock items" Foreground="#526056"/>
+                    <TextBlock Text="Stock items" Foreground="#E5E7EB"/>
                     <TextBlock x:Name="OverviewItemCount" FontSize="29" FontWeight="Bold"/>
                   </StackPanel>
                 </Button>
-                <Border Margin="0,0,8,0" Padding="15,10" CornerRadius="8" Background="#FAEBCD" BorderBrush="#EDDAAF" BorderThickness="1">
+                <Border Margin="0,0,8,0" Padding="15,10" CornerRadius="12" Background="#282828" BorderBrush="#232323" BorderThickness="1">
                   <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="To reorder" Foreground="#67471F"/>
-                    <TextBlock x:Name="OverviewReorderCount" Foreground="#573916" FontSize="29" FontWeight="Bold"/>
+                    <TextBlock Text="To reorder" Foreground="#F5C978"/>
+                    <TextBlock x:Name="OverviewReorderCount" Foreground="#F5C978" FontSize="29" FontWeight="Bold"/>
                   </StackPanel>
                 </Border>
                 <Button x:Name="OverviewHealth" Style="{StaticResource MetricButton}">
                   <StackPanel>
-                    <TextBlock Text="Unmatched usage" Foreground="#526056" TextWrapping="Wrap"/>
+                    <TextBlock Text="Unmatched usage" Foreground="#E5E7EB" TextWrapping="Wrap"/>
                     <TextBlock x:Name="OverviewHealthCount" FontSize="29" FontWeight="Bold"/>
                   </StackPanel>
                 </Button>
@@ -531,7 +536,7 @@
                 <Button x:Name="ViewReorder" DockPanel.Dock="Right" Content="View item" IsEnabled="False" Margin="8,0,0,0"/>
                 <StackPanel VerticalAlignment="Center">
                   <TextBlock Text="Reorder list" FontWeight="SemiBold" FontSize="17"/>
-                  <TextBlock x:Name="OverviewStatus" TextWrapping="Wrap" Foreground="#4B6459"/>
+                  <TextBlock x:Name="OverviewStatus" TextWrapping="Wrap" Foreground="#E5E7EB"/>
                 </StackPanel>
               </DockPanel>
               <DataGrid Grid.Row="3" x:Name="Reorders" AutomationProperties.Name="Reorder list">
@@ -590,7 +595,7 @@
             <TextBox x:Name="Search"/>
           </DockPanel>
           <DataGrid Grid.Row="2" x:Name="Stock" AutomationProperties.Name="Stock on hand" MinRowHeight="39"
-                    AlternatingRowBackground="#F8FAF9" CanUserSortColumns="False">
+                    AlternatingRowBackground="#1D1D21" CanUserSortColumns="False">
             <DataGrid.Resources>
               <Style TargetType="DataGridCell">
                 <Setter Property="Padding" Value="9,0"/>
@@ -607,7 +612,7 @@
                 <Style.Triggers>
                   <Trigger Property="IsSelected" Value="True">
                     <Setter Property="Background" Value="{DynamicResource AccentSoft}"/>
-                    <Setter Property="Foreground" Value="#18342B"/>
+                    <Setter Property="Foreground" Value="#6EE7B7"/>
                   </Trigger>
                   <Trigger Property="IsKeyboardFocusWithin" Value="True">
                     <Setter Property="Background" Value="{DynamicResource AccentBorder}"/>
@@ -622,7 +627,7 @@
                   <DataTemplate>
                     <TextBlock TextTrimming="CharacterEllipsis">
                       <Run Text="{Binding OnHand, Mode=OneWay, TargetNullValue=&#x2014;}" FontWeight="SemiBold"/>
-                      <Run Text=" "/><Run Text="{Binding Unit, Mode=OneWay}" Foreground="#4B6459"/>
+                      <Run Text=" "/><Run Text="{Binding Unit, Mode=OneWay}" Foreground="#E5E7EB"/>
                     </TextBlock>
                   </DataTemplate>
                 </DataGridTemplateColumn.CellTemplate>
@@ -630,27 +635,27 @@
               <DataGridTemplateColumn Header="Status" SortMemberPath="Status" Width="132">
                 <DataGridTemplateColumn.CellTemplate>
                   <DataTemplate>
-                    <Border Margin="3,3,4,3" Padding="7,3" CornerRadius="8" HorizontalAlignment="Left">
+                    <Border Margin="3,3,4,3" Padding="7,3" CornerRadius="12" HorizontalAlignment="Left">
                       <Border.Style>
                         <Style TargetType="Border">
-                          <Setter Property="Background" Value="#EDF2EF"/>
-                          <Setter Property="TextElement.Foreground" Value="#29483D"/>
+                          <Setter Property="Background" Value="#1C1C20"/>
+                          <Setter Property="TextElement.Foreground" Value="#1E312B"/>
                           <Style.Triggers>
                             <DataTrigger Binding="{Binding Status}" Value="OK">
-                              <Setter Property="Background" Value="#EAF3EC"/>
-                              <Setter Property="TextElement.Foreground" Value="#25523B"/>
+                              <Setter Property="Background" Value="#1C2922"/>
+                              <Setter Property="TextElement.Foreground" Value="#1C372A"/>
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Flag}" Value="Reorder">
-                              <Setter Property="Background" Value="#FFF0CE"/>
-                              <Setter Property="TextElement.Foreground" Value="#684817"/>
+                              <Setter Property="Background" Value="#2A2A2A"/>
+                              <Setter Property="TextElement.Foreground" Value="#453114"/>
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Flag}" Value="Check">
-                              <Setter Property="Background" Value="#FCE3DF"/>
-                              <Setter Property="TextElement.Foreground" Value="#792D27"/>
+                              <Setter Property="Background" Value="#32201F"/>
+                              <Setter Property="TextElement.Foreground" Value="#50201E"/>
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Flag}" Value="Set up">
-                              <Setter Property="Background" Value="#F1EAF6"/>
-                              <Setter Property="TextElement.Foreground" Value="#4C375E"/>
+                              <Setter Property="Background" Value="#251D2F"/>
+                              <Setter Property="TextElement.Foreground" Value="#342740"/>
                             </DataTrigger>
                           </Style.Triggers>
                         </Style>
@@ -663,7 +668,7 @@
             </DataGrid.Columns>
           </DataGrid>
           <DockPanel Grid.Row="3" Margin="0,9,0,0">
-            <TextBlock DockPanel.Dock="Right" Margin="10,0,0,0" Text="Select an item to see its details." Foreground="#4B6459">
+            <TextBlock DockPanel.Dock="Right" Margin="10,0,0,0" Text="Select an item to see its details." Foreground="#E5E7EB">
               <TextBlock.Style>
                 <Style TargetType="TextBlock">
                   <Setter Property="Visibility" Value="Collapsed"/>
@@ -677,8 +682,8 @@
             </TextBlock>
             <TextBlock x:Name="StockStatus" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
           </DockPanel>
-          <Border x:Name="StockDetails" Grid.Row="4" Background="#F5F9F6" BorderBrush="#D6E2DB" BorderThickness="1"
-                  CornerRadius="10" Padding="12,9" Margin="0,9,0,0" DataContext="{Binding SelectedItem, ElementName=Stock}">
+          <Border x:Name="StockDetails" Grid.Row="4" Background="#1D1D21" BorderBrush="#19191D" BorderThickness="1"
+                  CornerRadius="14" Padding="12,9" Margin="0,9,0,0" DataContext="{Binding SelectedItem, ElementName=Stock}">
             <Border.Style>
               <Style TargetType="Border">
                 <Style.Triggers>
@@ -693,19 +698,19 @@
                          ToolTip="{Binding Item}"/>
               <UniformGrid Columns="4" Margin="0,6,0,7">
                 <StackPanel Margin="0,0,8,0">
-                  <TextBlock Text="Uses in 30 days" Foreground="#4B6459" FontSize="12"/>
+                  <TextBlock Text="Uses in 30 days" Foreground="#E5E7EB" FontSize="12"/>
                   <TextBlock Text="{Binding UsageEntries30Days, TargetNullValue=&#x2014;}" FontWeight="SemiBold"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,8,0">
-                  <TextBlock Text="Reorder at" Foreground="#4B6459" FontSize="12"/>
+                  <TextBlock Text="Reorder at" Foreground="#E5E7EB" FontSize="12"/>
                   <TextBlock Text="{Binding ReorderDisplay}" FontWeight="SemiBold"/>
                 </StackPanel>
                 <StackPanel Margin="0,0,8,0">
-                  <TextBlock Text="Days of cover" Foreground="#4B6459" FontSize="12"/>
+                  <TextBlock Text="Days of cover" Foreground="#E5E7EB" FontSize="12"/>
                   <TextBlock Text="{Binding DaysOfCover, StringFormat={}{0:0.#}, TargetNullValue=&#x2014;}" FontWeight="SemiBold"/>
                 </StackPanel>
                 <StackPanel>
-                  <TextBlock Text="Last counted" Foreground="#4B6459" FontSize="12"/>
+                  <TextBlock Text="Last counted" Foreground="#E5E7EB" FontSize="12"/>
                   <TextBlock Text="{Binding LastCounted, TargetNullValue=&#x2014;}" FontWeight="SemiBold"/>
                 </StackPanel>
               </UniformGrid>
@@ -781,8 +786,8 @@
                 <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="120"/>
                 <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
               </Grid.RowDefinitions>
-              <Border Background="{StaticResource RailBrush}" BorderBrush="#CDA966" BorderThickness="0,0,0,2"
-                      CornerRadius="12" Padding="16,12" Margin="0,0,0,12">
+              <Border Background="{StaticResource RailBrush}" BorderBrush="#1B1B1B" BorderThickness="0,0,0,2"
+                      CornerRadius="16" Padding="16,12" Margin="0,0,0,12">
                 <DockPanel>
                   <Image x:Name="RequestBrandLogo" Width="48" Height="48" DockPanel.Dock="Left" Margin="0,0,12,0"/>
                   <StackPanel VerticalAlignment="Center">
@@ -817,7 +822,7 @@
                   </Style>
                 </StackPanel.Style>
                 <TextBlock Text="{Binding Notes}" MaxHeight="55" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
-                <TextBlock Foreground="#4B6459" FontSize="12" Margin="0,4,0,0">
+                <TextBlock Foreground="#E5E7EB" FontSize="12" Margin="0,4,0,0">
                   <Run Text="Logged by "/><Run Text="{Binding RecordedBy, Mode=OneWay}"/>
                 </TextBlock>
               </StackPanel>
@@ -838,7 +843,7 @@
                 <Button x:Name="RefreshAttention" DockPanel.Dock="Right" Content="_Refresh"/>
                 <TextBlock Text="For your attention" Style="{StaticResource PageHeading}"/>
               </DockPanel>
-              <TextBlock Grid.Row="1" x:Name="AttentionStatus" TextWrapping="Wrap" Foreground="#526056"
+              <TextBlock Grid.Row="1" x:Name="AttentionStatus" TextWrapping="Wrap" Foreground="#E5E7EB"
                          Margin="0,0,0,10" AutomationProperties.LiveSetting="Polite"/>
               <DataGrid Grid.Row="2" x:Name="AttentionList" AutomationProperties.Name="Items for your attention">
                 <DataGrid.Columns>
@@ -860,7 +865,7 @@
                 <Button x:Name="AttentionAudit" DockPanel.Dock="Right" Content="Open audit log" Margin="8,0,0,0"/>
                 <StackPanel>
                   <TextBlock Text="Recent activity" FontSize="18" FontWeight="SemiBold"/>
-                  <TextBlock x:Name="AttentionActivityStatus" Foreground="#526056" TextWrapping="Wrap"/>
+                  <TextBlock x:Name="AttentionActivityStatus" Foreground="#E5E7EB" TextWrapping="Wrap"/>
                 </StackPanel>
               </DockPanel>
               <DataGrid Grid.Row="5" x:Name="AttentionActivity" AutomationProperties.Name="Recent changes on both trackers">
@@ -875,7 +880,7 @@
           </TabItem>
         </TabControl>
       </Border>
-        <Border Grid.Row="2" x:Name="StatusPanel" CornerRadius="8" Padding="10,6" Margin="0,8,0,0" Visibility="Collapsed">
+        <Border Grid.Row="2" x:Name="StatusPanel" CornerRadius="12" Padding="10,6" Margin="0,8,0,0" Visibility="Collapsed">
           <TextBlock x:Name="Status" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
         </Border>
       </Grid>
@@ -884,8 +889,8 @@
   </ScrollViewer>
     <Border x:Name="WelcomeBanner" Visibility="Collapsed" IsHitTestVisible="False"
             HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" MinWidth="350" MaxWidth="540"
-            CornerRadius="24" Background="{StaticResource RailBrush}" BorderBrush="#CDA966" BorderThickness="2" Padding="34,24">
-      <Border.Effect><DropShadowEffect Color="#172D25" Opacity="0.34" BlurRadius="30" ShadowDepth="7"/></Border.Effect>
+            CornerRadius="24" Background="{StaticResource RailBrush}" BorderBrush="#1B1B1B" BorderThickness="2" Padding="34,24">
+      <Border.Effect><DropShadowEffect Color="#13201C" Opacity="0.34" BlurRadius="30" ShadowDepth="7"/></Border.Effect>
       <Border.RenderTransform><TranslateTransform x:Name="WelcomeOffset"/></Border.RenderTransform>
       <StackPanel>
         <Image x:Name="WelcomeIcon" Width="80" Height="80" Margin="0,0,0,10"/>
